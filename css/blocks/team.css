@@ -1,0 +1,64 @@
+/* Блок «team» (js/blocks/team.js). Только токены (tokens.css). */
+.b-team{position:relative;padding:var(--s-9) 0;background:var(--bg);isolation:isolate}
+/* тихий код за стеклом: гаснет к краям блока, чтобы шов с соседями был чёрным */
+.tm-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5;
+  -webkit-mask-image:radial-gradient(60% 55% at 50% 60%,#000 0%,transparent 100%);mask-image:radial-gradient(60% 55% at 50% 60%,#000 0%,transparent 100%)}
+.tm-wrap{position:relative;z-index:3}
+.tm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-5);margin:0 0 var(--s-6) var(--s-6)}
+.tm-count{margin:0}
+
+/* ряд; .lit — одна холодная дымка за рядом бейджей (главная группа блока) */
+.tm-grid{list-style:none;margin:0 0 0 var(--s-6);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);align-items:start}
+
+/* слот: только место под ленточку; появление — у бейджа (data-mat, переход системы) */
+.tm-slot{position:relative}
+.tm-slot.is-glass{padding-top:var(--s-7)}   /* место под ленточку */
+.tm-slot.is-code{margin-top:var(--s-8)}     /* цифровые висят чуть ниже: ряд «дышит» по высоте */
+
+/* ленточка и зажим */
+.tm-strap{position:absolute;left:50%;top:0;width:var(--s-5);height:calc(var(--s-7) + var(--s-2));transform:translateX(-50%);
+  background:var(--glass-2);border-left:var(--hair) solid var(--line-2);border-right:var(--hair) solid var(--line-2);
+  -webkit-mask-image:linear-gradient(transparent 0%,#000 60%);mask-image:linear-gradient(transparent 0%,#000 60%)}
+.tm-strap i{position:absolute;left:50%;bottom:calc(-1 * var(--s-1));width:calc(var(--s-6) + var(--s-1));height:var(--s-3);transform:translateX(-50%);border:var(--hair) solid var(--line-3);border-radius:var(--r-s);background:var(--bg)}
+.tm-hole{position:absolute;left:50%;top:var(--s-3);width:var(--s-6);height:var(--s-1);transform:translateX(-50%);border:var(--hair) solid var(--line-2);border-radius:var(--r-s)}
+
+/* бейдж: обычный радиус --r (единственный предмет без среза — так он читается бейджем) */
+.tm-badge{position:relative;display:flex;flex-direction:column;padding:var(--s-6) var(--s-5) var(--s-5);min-height:100%;border-radius:var(--r)}
+.tm-code{background:transparent}
+.tm-code .corners{inset:var(--s-2)}
+
+/* «фото»: силуэт из кода, без срезов и полосок; у цифрового бейджа код — только здесь */
+.tm-photo{position:relative;aspect-ratio:4/5;border-radius:var(--r-s);background:var(--glass);overflow:hidden;margin-bottom:var(--s-5)}
+.tm-code .tm-photo{background:transparent;box-shadow:inset 0 0 0 var(--hair) var(--line)}
+.tm-photo canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* заглушки видны как заглушки: пунктир под текстом, приглушённый цвет */
+.tm-ph{border-bottom:var(--hair) dashed var(--line-3);padding-bottom:var(--s-1)}
+.tm-name{color:var(--ink-2);margin:0 0 var(--s-3)}
+/* должность — обычный мелкий текст, не HUD (HUD на экране — только метка рельсы и «n = 04») */
+.tm-role{margin:0 0 var(--s-4);font-size:var(--fs-small);line-height:var(--lh-body);color:var(--ink-2)}
+.tm-line{margin:0;font-size:var(--fs-small);line-height:var(--lh-body);color:var(--ink-3)}
+.tm-line .tm-ph{border-bottom-color:var(--line-2)}
+
+/* компьютер: заголовок и ряд целиком в экране под шапкой (1440×900, 1280×720) — высоту «фото» задаёт высота экрана */
+@media (min-width:901px){
+  .tm-photo{aspect-ratio:auto;height:clamp(var(--s-9),calc(100svh - 4 * var(--s-9) - var(--s-8)),calc(2 * var(--s-10)))}
+  .tm-badge{padding:var(--s-5) var(--s-5) var(--s-4)}
+  .tm-photo{margin-bottom:var(--s-4)}
+}
+
+@media (max-width:900px){
+  .b-team{padding:var(--s-9) 0 var(--s-8)}
+  .tm-head,.tm-grid{margin-left:var(--s-2)}
+  .tm-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s-6)}
+  .tm-slot.is-code{margin-top:var(--s-8)}
+  .tm-badge{padding:var(--s-5) var(--s-3) var(--s-4)}
+  .tm-code{padding:var(--s-5) var(--s-4)}
+}
+@media (max-width:420px){
+  .tm-badge,.tm-code{padding:var(--s-4)}
+  /* решение 5 круга 3: имя — основной кегль, 600, светлое; должность — мелкий 400, тише, без пунктира */
+  .tm-name{font-size:var(--fs-body);font-weight:600;color:var(--ink-1)}
+  .tm-role{font-size:var(--fs-small);font-weight:400;color:var(--ink-2)}
+  .tm-role .tm-ph{border-bottom:0;padding-bottom:0}
+}

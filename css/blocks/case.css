@@ -1,0 +1,110 @@
+/* Блок «case» — кейс MARGO (js/blocks/case.js). Только токены (tokens.css). Высота секции и геометрия сцены — из case.js (DEF). */
+/* секция въезжает под нижнюю ленту (tapes выше по слоям): силуэт проявляется, пока лента уходит, — без чёрных экранов на стыке */
+.b-case{position:relative;height:300vh;margin-top:calc(-1 * var(--s-10));background:transparent;overflow:clip}
+/* липкий экран: сцена стоит, пока секция прокручивается */
+.case-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.b-case .rail-mark{top:calc(var(--s-8) + var(--s-5));z-index:5}   /* метка — текст: выше рентгена (z 4) */
+/* «примеры, не клиенты» (tz/site_r6.md, 2): часть закреплённого слоя — на одной высоте с меткой блока, у правого края колонки;
+   стоит, пока длится сцена робота, гаснет вместе с выносками (case.js) */
+.case-note{position:absolute;top:calc(var(--s-8) + var(--s-5) - var(--s-2));right:max(var(--margin),calc((100% - var(--wrap)) / 2));z-index:5;margin:0;padding:var(--s-2) var(--s-3);color:var(--ink-2)}
+/* прогресс рельсы ведёт общий js/rail.js (--rail-fill на .rail-v, is-past / is-now на .rail-mark) — своего отрезка у кейса нет */
+
+.case-s1,.case-s2,.case-s3{position:absolute;inset:0;pointer-events:none}
+/* слои: всё с текстом — z 5, рентген (фон, код) — z 4, под ним (tz/site_r2.md, 1); цифровой курсор — z 6, над всем.
+   .case-s3 двигается transform-ом и сам становится слоем — z-index задан явно, иначе карточки падают под рентген */
+.case-s3{z-index:5}
+
+/* шаг 1: силуэт в контровом свете — тёмный кадр, холодный ободок света за головой; дымка остаётся за панелью и карточками */
+.case-haze{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;
+  background:radial-gradient(closest-side,transparent 0%,transparent 22%,var(--haze) 36%,transparent 100%)}
+.case-haze::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,var(--haze) 0%,transparent 60%);opacity:var(--hf,0)}
+.case-stage{position:absolute;z-index:1;mix-blend-mode:screen}
+.case-stage img{width:100%;height:100%;object-fit:contain;user-select:none;filter:brightness(var(--cs-bright,.55)) contrast(1.08);
+  -webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
+
+/* выноски HUD: точка → диагональ → горизонталь → слово (первая буква — M·A·R·G·O) */
+.case-co{position:absolute;inset:0;margin:0;padding:0;list-style:none;z-index:5}
+.case-glow{position:absolute;width:var(--cg,180px);height:var(--cg,180px);border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,var(--haze) 0%,var(--line-2) 45%,transparent 100%);mix-blend-mode:screen}   /* --haze: без белых пятен на чёрном (tz/site_r5.md, 11) */
+.case-dot,.case-w-dot{position:absolute;width:var(--s-2);height:var(--s-2);border:var(--hair) solid var(--ink-1);border-radius:50%;transform:translate(-50%,-50%) scale(0)}
+.case-dot::after,.case-w-dot::after{content:"";position:absolute;inset:calc(var(--s-1) / 2 + var(--hair) / 2);border-radius:50%;background:var(--ink-1)}
+.case-ln{position:absolute;height:var(--hair);background:var(--line-3);transform-origin:0 50%;transform:scaleX(0)} /* пропорции-ок: линия дорисовывается */
+/* подпись выноски: кегль подписи без капса (tz/site_r1.md, Д19); телефон — HUD */
+.case-lab{position:absolute;margin:0;white-space:nowrap;font-size:var(--fs-small);font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ink-2);opacity:0}
+.case-lab b{font-weight:600;color:var(--ink-1)}
+
+/* шаг 2: код робота летит в HUD-панель (стекло: под ним долетевший код, потом дымка MARGO); холст — на весь экран сцены */
+.case-code{position:absolute;z-index:2;opacity:0;pointer-events:none}
+.case-panel-wrap{position:absolute;left:0;right:0;margin:0 auto;width:min(680px,calc(100% - 2 * var(--margin)));z-index:5;will-change:transform}
+.case-panel{padding:var(--s-6);pointer-events:auto;opacity:0;transition:opacity var(--t-2) var(--ease)}
+.case-panel.is-show{opacity:1}
+.case-panel-h{display:flex;justify-content:space-between;gap:var(--s-4);margin:0 0 var(--s-4)}
+.case-panel-id{color:var(--ink-4)}
+.case-title{text-wrap:pretty}
+.b-case .nb{white-space:nowrap}
+.case-status{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-5) 0 0;font-size:var(--fs-small);font-weight:600;color:var(--ink-1)}
+.case-st-dot{width:var(--s-2);height:var(--s-2);border-radius:50%;background:var(--ink-1);box-shadow:0 0 0 var(--s-1) var(--line)}
+
+/* шаг 3: выноски из панели к карточкам (тем же языком, что M·A·R·G·O) */
+.case-wires{position:absolute;inset:0;z-index:4;pointer-events:none}
+.case-hub{position:absolute;height:var(--hair);background:var(--line-2);transform-origin:50% 50%;transform:scaleX(0);display:none} /* пропорции-ок: линия дорисовывается */
+.has-hub .case-hub{display:block}
+/* карточки — рамки (на чёрном стекло не нужно), за ними холодная дымка; ширина разная по сетке: 5 + 4 + 3 */
+.case-s3-in{position:absolute;left:0;right:0;margin:0 auto;width:min(1100px,calc(100% - 2 * var(--margin)));z-index:5}
+.case-s3-in::before{content:"";position:absolute;left:50%;top:40%;width:120%;aspect-ratio:2;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,var(--haze) 0%,transparent 100%);opacity:var(--lit,0);transition:opacity var(--t-3) var(--ease)}
+.case-cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch;gap:var(--gutter);margin:0;padding:0;list-style:none}
+.case-card{grid-column:span 4;padding:var(--s-5);pointer-events:auto;opacity:0;transition:opacity var(--t-2) var(--ease)}
+.case-card:nth-child(1){grid-column:span 5}
+.case-card:nth-child(3){grid-column:span 3}
+.case-card.is-show{opacity:1}
+.case-card-n{margin:0 0 var(--s-4)}
+.case-card-t{margin:var(--s-3) 0 0;font-size:var(--fs-body);color:var(--ink-2)}
+.case-more{margin:var(--s-5) 0 0;text-align:center;opacity:0;transition:opacity var(--t-2) var(--ease)}
+.case-more.is-show{opacity:1}
+/* ссылка: цель нажатия ≥ 44 px отступами; пока не видна — не нажимается (tz/site_r1.md, А4–А5) */
+.case-more .link{display:inline-block;padding:var(--s-3) var(--s-4);background-position:var(--s-4) calc(100% - var(--s-3) + var(--s-1));background-size:0 var(--hair);pointer-events:none;-webkit-tap-highlight-color:transparent}
+.case-more .link:hover{background-size:calc(100% - 2 * var(--s-4)) var(--hair)}
+.case-more.is-show .link{pointer-events:auto}
+.case-more.is-under{visibility:hidden}
+
+/* рентген (компьютер, tz/site_r4.md, 8): без кольца и линии — мягкое затемнение и код MARGO с плавным краем (case.js), курсор — пятно символов.
+   Всё — z 4: панель, карточки, ссылка, выноски, метка (z 5) — выше. Рентген над текстом — код тише (case.js ставит .is-over) */
+.case-xray-bg,.case-xray,.case-cur{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity var(--t-1) var(--ease)}
+.case-xray-bg{width:var(--xr);height:var(--xr);border-radius:50%;z-index:4;background:radial-gradient(closest-side,var(--shade) 0%,transparent 100%)}
+.case-xray{z-index:4;mix-blend-mode:screen}   /* код и тёплый свет глаз добавляются к кадру, а не закрывают его (tz/site_r5.md, 11) */
+.case-cur{z-index:6;transition:none}
+.case-pin.is-x.is-over .case-xray{opacity:.4}
+.case-pin.is-x .case-xray-bg,.case-pin.is-x .case-xray,.case-pin.is-x .case-cur{opacity:1}
+/* над глазом и знаком (tz/site_r5.md, 11): курсор и затемнение рентгена вдвое тише — тёплый свет виден сквозь них, глаз ярче, а не темнее */
+.case-pin.is-x.is-feat .case-cur,.case-pin.is-x.is-feat .case-xray-bg{opacity:var(--cur-feat,.5)}
+.case-pin.is-x.is-link .case-cur{opacity:0}
+.case-pin.is-xray.is-x{cursor:none}
+.case-pin.is-xray.is-x :is(a,button){cursor:pointer}
+
+/* телефон: рентгена нет; панель уходит совсем, карточки столбиком лесенкой, выноски — шиной слева */
+@media (max-width:900px){
+  .b-case{margin-top:calc(-1 * var(--s-9))}
+  .case-lab{font-size:var(--fs-hud);font-weight:600;letter-spacing:var(--tr-hud);text-transform:uppercase}
+  .case-panel{padding:var(--s-5)}
+  .case-cards{grid-template-columns:minmax(0,1fr);gap:var(--s-3)}
+  .case-card,.case-card:nth-child(1),.case-card:nth-child(3){grid-column:auto;margin-left:var(--s-6);padding:var(--s-4)}
+  .case-card:nth-child(2){margin-right:var(--s-5)}
+  .case-card:nth-child(3){margin-right:var(--s-7)}
+  .case-card-n{margin:0 0 var(--s-2)}
+  .case-card .t-h3{display:inline}
+  .case-card-t{margin:var(--s-2) 0 0;font-size:var(--fs-small)}
+  .case-more{margin-top:var(--s-3);padding-left:var(--s-6)}
+  .case-xray-bg,.case-xray,.case-cur{display:none}
+}
+
+/* «меньше движения» (case.js ставит .is-static): сцена не закреплена, три состояния друг под другом */
+.b-case.is-static{height:auto;margin-top:0;padding:var(--s-10) 0 var(--s-9)}
+.is-static .case-pin{position:relative;height:auto;overflow:visible;display:flex;flex-direction:column;gap:var(--s-8)}
+.is-static .case-s1,.is-static .case-s2,.is-static .case-s3{position:relative;inset:auto}
+.is-static .case-s2{display:grid;place-items:center}
+.is-static .case-panel-wrap,.is-static .case-s3-in{position:relative;transform:none}
+.is-static .case-s3-in{margin-top:var(--s-7)}
+/* под панелью — без неподвижной россыпи символов (tz/site_r2.md, 2): код распада в «меньше движения» не рисуется */
+.is-static .case-code{display:none}
+.is-static .rail-mark,.is-static .case-note{top:calc(-1 * var(--s-8))}

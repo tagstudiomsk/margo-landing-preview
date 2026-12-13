@@ -1,0 +1,206 @@
+/* Блок «process» (js/blocks/process.js). Только токены (tokens.css); раскладка дорожки — числами из js (DEF).
+   По умолчанию — вертикальный список (телефон ≤900px и «меньше движения»); .is-h — горизонтальный проход на компьютере. */
+
+/* ── список ── */
+.b-process{position:relative;background:var(--bg);padding:var(--s-10) var(--margin) var(--s-9);isolation:isolate}
+.b-process a,.b-process button{-webkit-tap-highlight-color:transparent} /* касание без серой вспышки */
+.pr-pin,.pr-track,.pr-view{position:static}
+.pr-track{max-width:var(--wrap);margin:0 auto;padding-left:var(--s-6)}
+.pr-code,.pr-probe,.pr-line,.pr-drop,.pr-lead,.pr-hud{display:none}
+.pr-head{margin:0 0 var(--s-7)}
+.pr-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-6)}
+
+/* свет: одна холодная дымка .lit за этапами (в проходе — полоса вдоль линии) */
+.pr-haze{position:absolute;left:0;right:0;top:0;height:70%;z-index:-1;pointer-events:none}
+.pr-haze.lit::before{width:150%;aspect-ratio:.8}
+
+/* узел на рельсе: стоит в строке своего этапа (top не задан — место в потоке), x — рельса */
+.pr-node{position:absolute;left:calc(var(--rail-x) - var(--s-1));width:var(--s-2);height:var(--s-2);margin-top:var(--s-6);
+  border:var(--hair) solid var(--line-3);background:var(--bg);z-index:3}
+.pr-node::after{content:"";position:absolute;inset:0;background:var(--ink-2);opacity:0;transition:opacity var(--t-2) var(--ease)}
+.pr-step.is-on .pr-node::after{opacity:1}
+.pr-step.is-act .pr-node::after{background:var(--ink-1)}
+/* r6 п.3: в проходе квадратик загорается, только когда перо линии дошло до него (.is-lit ставит js), до этого тихий */
+.is-h .pr-step:not(.is-lit) .pr-node::after{opacity:0}
+
+/* крупная цифра этапа — тихий контур, никогда не под карточкой: в списке над ней, в проходе — в промежутке напротив */
+.pr-num{display:block;font-weight:400;font-size:var(--fs-display);line-height:1;letter-spacing:var(--tr-display);font-variant-numeric:tabular-nums;
+  color:transparent;-webkit-text-stroke:var(--hair) var(--line-3);opacity:.3;pointer-events:none;user-select:none;white-space:nowrap;text-align:right;margin-bottom:var(--s-3);
+  transition:opacity var(--t-2) var(--ease)}
+.pr-step.is-act .pr-num{opacity:.75}
+.b-process:not(.is-anim) .pr-num{opacity:.6}
+
+.pr-card{position:relative;z-index:1;max-width:520px;padding:var(--s-5)}
+.pr-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4);margin-bottom:var(--s-4)}
+.pr-ico-box{position:relative;display:block;flex:none}
+.pr-ico{display:block}
+/* r4 п.10: чистая векторная иконка поверх кода — при наведении (класс .is-vec ставит js) линия прорисовывается,
+   символы под ней гаснут вразнобой (js); уходит мышь — линия стирается, код возвращается.
+   Линия --ink-1, на экране --hair × 1,5 (--pr-sw — в единицах коробки, считает js).
+   Линии выбираем :not(g), не [pathLength]: селектор атрибута со смешанным регистром Chrome не пересчитывает при смене .is-vec */
+.pr-vec{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+  fill:none;stroke:var(--ink-1);stroke-width:var(--pr-sw,1.5);stroke-linecap:round;stroke-linejoin:round}
+.pr-vec .sharp{stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.pr-vec :not(g){stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;
+  transition:stroke-dashoffset var(--t-2) var(--ease),opacity var(--t-1) linear var(--t-1)}
+.pr-step.is-vec .pr-vec :not(g){stroke-dashoffset:0;opacity:1;
+  transition:stroke-dashoffset var(--t-3) var(--ease) calc(var(--t-1) + var(--t-0) * var(--k,0)),opacity var(--t-0) linear calc(var(--t-1) + var(--t-0) * var(--k,0))}
+/* наведённая карточка — во всю яркость, даже если этап не активный */
+.is-anim .pr-step.is-vec .pr-card-top{opacity:1}
+/* «меньше движения»: смена мгновенная — код прячется, линия сразу целиком */
+.b-process:not(.is-anim) .pr-vec :not(g){transition:none}
+.b-process:not(.is-anim) .pr-step.is-vec .pr-ico{visibility:hidden}
+.pr-card-top .hud{white-space:nowrap}
+@media (max-width:360px){.pr-card-top{gap:var(--s-3)}} /* крупная иконка (28 ячеек) и «03 / 05» в одну строку на 320 */
+.pr-card .t-h3{margin-bottom:var(--s-2)}
+.pr-text{margin:0;color:var(--ink-2)}
+/* активный этап ярче: остальные тише (только содержимое — стекло не трогаем), иконку приглушает js */
+.pr-card-top,.pr-card .t-h3,.pr-text{transition:opacity var(--t-2) var(--ease)}
+.is-anim .pr-step:not(.is-act) .pr-card-top,.is-anim .pr-step:not(.is-act) .t-h3,.is-anim .pr-step:not(.is-act) .pr-text{opacity:.72}
+/* r5 п.5: «меньше движения» — текущий этап тоже по прокрутке; смена мгновенная */
+.b-process:not(.is-anim) :is(.pr-card-top,.t-h3,.pr-text){transition:none}
+.b-process:not(.is-anim) .pr-step:not(.is-act) :is(.pr-card-top,.t-h3,.pr-text){opacity:.72}
+
+/* «Что вы получаете» — HUD-список на рельсе: строка «01 — подпись», к каждой строке тонкий отвод от рельсы.
+   --pr-lead — расстояние от рельсы до строк: в списке считает js, в проходе — --s-7 (строки стоят на --s-7 правее спуска) */
+.pr-get{position:relative;z-index:1;margin-top:var(--s-9)}
+.pr-get-title{margin-bottom:var(--s-6)}
+.pr-items{--pr-lead:var(--s-6);list-style:none;margin:0;padding:0;display:grid;gap:var(--s-4)}
+/* строки — ступень --fs-lead (r4 п.11): 400, межстрочный 1,4, --ink-1 */
+.pr-item{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s-3);align-items:baseline;
+  color:var(--ink-1);font-size:var(--fs-lead);font-weight:400;line-height:1.4}
+.pr-item::before{content:"";position:absolute;left:calc(-1 * var(--pr-lead));top:.7em;width:max(0px,calc(var(--pr-lead) - var(--s-1)));height:var(--hair);background:var(--line-3)}
+.pr-item-n{color:var(--ink-2)}
+.pr-get .btn{margin-top:var(--s-6)}
+
+/* голова Эпикура из кода (r4 п.11): размеры --bw/--bh и поле под разлёт символов --pr-pad ставит js.
+   r5 п.13: везде голова справа, сноска слева от неё. Телефон и список — под списком, в потоке, у правого края */
+.pr-bust{position:relative;width:var(--bw);height:var(--bh);margin:var(--s-8) 0 0 auto}
+.pr-bust-cv{position:absolute;left:calc(-1 * var(--pr-pad,0px));top:calc(-1 * var(--pr-pad,0px));
+  width:calc(var(--bw) + 2 * var(--pr-pad,0px));height:calc(var(--bh) + 2 * var(--pr-pad,0px));pointer-events:none}
+/* сноска «Кто это?» (п.11а, r5 п.13): метка-кнопка — отвод --line-3 — точка на краю головы (--who-x, --who-y ставит js);
+   выноска .frame раскрывается под меткой. Точка — как .case-dot у выносок кейса (css/blocks/case.css) */
+.pr-who{position:absolute;right:calc(100% - var(--who-x));top:var(--who-y);display:flex;flex-direction:row-reverse;align-items:center;
+  transform:translateY(-50%);opacity:0;transition:opacity var(--t-3) var(--ease) var(--t-3)}
+.pr-bust.is-on .pr-who{opacity:1}
+.pr-bust .pr-who.is-tuck{opacity:0;visibility:hidden;transition:none} /* под островом шапки */
+.pr-who-lead{position:relative;display:block;width:var(--s-7);height:var(--hair);margin-left:var(--s-3);background:var(--line-3)}
+.pr-who-dot{position:absolute;left:100%;top:50%;width:var(--s-2);height:var(--s-2);border:var(--hair) solid var(--ink-1);border-radius:50%;transform:translate(-50%,-50%)}
+.pr-who-dot::after{content:"";position:absolute;inset:calc(var(--s-1) / 2 + var(--hair) / 2);border-radius:50%;background:var(--ink-1)}
+/* r5 п.7: цель нажатия от 44 px — отступами; отрицательные поля возвращают прежнее место и вид */
+.pr-who-btn{appearance:none;background:none;border:0;min-width:44px;min-height:44px;padding:var(--s-4) var(--s-3);margin:calc(var(--s-2) - var(--s-4)) calc(-1 * var(--s-3));
+  color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.pr-who-btn:hover,.pr-who.is-open .pr-who-btn{color:var(--ink-1)}
+/* r5 п.8: метка и выноска — одна зона наведения: низ цели нажатия доходит до выноски, мостик закрывает промежуток */
+.pr-who.is-open::after{content:"";position:absolute;top:100%;left:0;right:calc(var(--s-7) + var(--s-3));height:var(--s-2)}
+.pr-who-card{position:absolute;top:calc(100% + var(--s-2));right:calc(var(--s-7) + var(--s-3));margin:0;
+  width:max-content;max-width:min(32ch,calc(100vw - 2 * var(--margin)));padding:var(--s-4);background:var(--bg);
+  display:grid;gap:var(--s-2)}
+.pr-who-card[hidden]{display:none}
+.pr-who-l{position:relative;margin:0}
+.pr-who-l0{color:var(--ink-2)}
+.pr-who-l1{font-size:var(--fs-small);color:var(--ink-2)}
+.pr-who-l2{font-size:var(--fs-body);color:var(--ink-1)}
+.pr-who-l3{color:var(--ink-3)}
+/* проявление через код: настоящий текст на месте (читалки видят его сразу), поверх — копия из символов */
+.pr-who-fx{position:absolute;inset:0;display:none;pointer-events:none}
+.pr-who-l.is-typing .pr-who-t{color:transparent}
+.pr-who-l.is-typing .pr-who-fx{display:block}
+
+/* появление: переход системы (keyframes mat-in из components.css); символы — холстом внутри предмета */
+.b-process.is-anim .pr-card,.b-process.is-anim .pr-item{opacity:0}
+.b-process.is-anim .pr-card.is-in,.b-process.is-anim .pr-item.is-in{opacity:1}
+.pr-card{--shape-final:var(--shape)}
+.pr-card.is-mat,.pr-item.is-mat{animation:mat-in var(--t-3) var(--ease) both}
+
+/* ── горизонтальный проход ── */
+.b-process.is-h{padding:0;height:400vh} /* точную высоту ставит js: ширина дорожки + экран */
+.is-h .pr-pin{position:sticky;top:0;height:100vh;overflow:clip}
+.is-h .pr-haze{top:0;bottom:0;height:auto}
+.is-h .pr-haze.lit::before{width:130%;height:62%;aspect-ratio:auto}
+.is-h .pr-probe{display:block;position:absolute;left:var(--rail-x);top:0;width:0;height:0}
+.is-h .pr-code{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.32}
+/* код и сетка гаснут к краям закреплённого экрана: на стыке с соседними блоками нет резкой границы */
+.pr-code,.b-process .grid-lines{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.is-h .grid-lines{z-index:0}
+
+/* рельса: верхний отрезок стоит на месте; дорожка обрезана по рельсе — линия всегда начинается от угла,
+   в конце втягивается в него, и спуск встаёт под верхний отрезок одной вертикалью */
+.is-h .rail-v{bottom:50%}
+.is-h .pr-view{position:absolute;inset:0;z-index:2;clip-path:inset(0 0 0 calc(var(--rail-x) - var(--s-1)))}
+.is-h .pr-track{position:absolute;left:0;top:0;height:100%;max-width:none;margin:0;padding:0;will-change:transform}
+.is-h .pr-line{display:block;position:absolute;left:var(--rail-x);top:50%;height:var(--hair);background:var(--line-2);z-index:2}
+.is-h .pr-drop{display:block;position:absolute;top:50%;bottom:0;width:var(--hair);background:var(--line-2);z-index:2}
+.is-h .pr-head{position:absolute;left:calc(var(--rail-x) + var(--s-7));bottom:calc(50% + var(--s-7));margin:0;white-space:nowrap}
+
+.is-h .pr-steps{display:block}
+.is-h .pr-step{position:absolute;top:0;bottom:0;width:clamp(300px,23vw,360px)}
+.is-h .pr-card{position:absolute;left:0;width:100%;max-width:none}
+.is-h .is-up .pr-card{bottom:calc(50% + var(--s-7))}
+.is-h .is-down .pr-card{top:calc(50% + var(--s-7))}
+/* цифра — по центру своего этапа в другой половине: там промежуток между соседними карточками (ширину держит js) */
+.is-h .pr-num{position:absolute;left:50%;transform:translateX(-50%);margin:0;font-size:calc(var(--fs-display) * 2)}
+.is-h .is-down .pr-num{bottom:calc(50% + var(--s-5))}
+.is-h .is-up .pr-num{top:calc(50% + var(--s-5))}
+.is-h .pr-node{left:calc(var(--s-6) - var(--s-1));top:calc(50% - var(--s-1));margin:0}
+/* пунктир от линии к этапу: дорисовывается при появлении */
+.is-h .pr-lead{display:block;position:absolute;left:var(--s-6);width:var(--hair);height:var(--s-7);
+  background:repeating-linear-gradient(to bottom,var(--line-3) 0 var(--s-1),transparent var(--s-1) var(--s-2));
+  transform:scaleY(0);transition:transform var(--t-3) var(--ease)} /* пропорции-ок: линия дорисовывается */
+.is-h .is-up .pr-lead{bottom:50%;transform-origin:50% 100%}
+.is-h .is-down .pr-lead{top:50%;transform-origin:50% 0}
+.is-h .pr-step.is-on .pr-lead{transform:none}
+
+.is-h .pr-get{position:absolute;top:0;height:100%;margin:0}
+/* заголовок — над линией, как у «Как работаем»; список и кнопка — под линией, у спуска рельсы */
+.is-h .pr-get-in{position:absolute;left:calc(var(--rail-x) + var(--s-7));right:var(--margin);top:0;bottom:0;max-width:var(--wrap)}
+.is-h .pr-get-title{position:absolute;left:0;bottom:calc(50% + var(--s-7));margin:0;white-space:nowrap}
+.is-h .pr-get-list{position:absolute;left:0;top:calc(50% + var(--s-6))} /* по ширине строк: справа голова и метка */
+.is-h .pr-items{--pr-lead:var(--s-7)}
+
+/* рельса прохода прорисовывается по ходу (--pr-fill ставит js): пройденное — --ink-1, как у общей рельсы */
+.is-h .pr-line::after,.is-h .pr-drop::after{content:"";position:absolute;inset:0;background:var(--ink-1)}
+.is-h .pr-line::after{transform-origin:0 50%;transform:scaleX(var(--pr-fill,0))} /* пропорции-ок: линия дорисовывается */
+.is-h .pr-drop::after{transform-origin:50% 0;transform:scaleY(var(--pr-fill,0))} /* пропорции-ок: линия дорисовывается */
+
+/* компьютер (и проход, и список «меньше движения»): голова справа — в проходе по центру экрана (top ставит js),
+   в списке у верха панели */
+@media (min-width:901px){
+  .pr-get-in{position:relative}
+  .pr-bust{position:absolute;right:0;top:0;margin:0}
+  .pr-get-list{width:max-content;max-width:100%} /* строки по ширине текста: метка «Кто это?» на линии 02 не ложится на строку (список «меньше движения») */
+  /* r6 п.4: голова под «Контактами» — метка ближе к списку, поэтому выноска раскрывается вправо от метки (поверх головы), а не на строки */
+  .pr-who-card{right:auto;left:0}
+}
+/* телефон: отвод короче (метка влезает слева от головы), выноска — от левого поля колонки (--who-cl ставит js) */
+@media (max-width:900px){
+  .pr-who-lead{width:var(--s-5)}
+  .pr-who-card{right:auto;left:var(--who-cl,0px)}
+  .pr-who.is-open::after{right:calc(var(--s-5) + var(--s-3))}
+}
+
+.is-h .pr-hud{display:flex;position:absolute;right:var(--margin);bottom:var(--s-6);align-items:center;gap:var(--s-3);z-index:3}
+.pr-bar{position:relative;display:block;width:var(--s-9);height:var(--hair);background:var(--line-2)}
+.pr-bar i{position:absolute;inset:0;background:var(--ink-2);transform-origin:0 50%;transform:scaleX(0)} /* пропорции-ок: полоса прогресса */
+
+/* невысокий экран (ниже lowBelow в js): карточки ближе к линии, цифры мельче —
+   верх верхних карточек не ближе --s-5 к острову шапки (на 1280×720 и выше 708 px) */
+@media (max-height:819px){
+  .is-h .is-up .pr-card{bottom:calc(50% + var(--s-5))}
+  .is-h .is-down .pr-card{top:calc(50% + var(--s-5))}
+  .is-h .pr-lead{height:var(--s-5)}
+  .is-h .pr-get-title{bottom:calc(50% + var(--s-6))}
+  .is-h .pr-get-list{top:calc(50% + var(--s-5))}
+  .is-h .pr-num{font-size:calc(var(--fs-display) * 1.6)}
+}
+@media (max-width:900px){
+  .pr-track{padding-left:0}
+  .pr-card{max-width:none}
+  .pr-node{margin-top:calc(var(--fs-display) + var(--s-3) + var(--s-6))} /* узел — у карточки, под цифрой */
+}
+/* список на компьютере («меньше движения»): цифра справа от карточки, не под ней */
+@media (min-width:901px){
+  .b-process:not(.is-h) .pr-step{display:grid;grid-template-columns:minmax(0,520px) auto;column-gap:var(--s-6);align-items:start}
+  .b-process:not(.is-h) .pr-num{order:2;text-align:left;font-size:calc(var(--fs-display) * 1.6);margin:0}
+  .b-process:not(.is-h) .pr-card{order:1}
+}

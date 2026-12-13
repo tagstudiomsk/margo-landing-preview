@@ -1,0 +1,92 @@
+/* Токены системы 0.2 (DESIGN_SYSTEM.md). Сырые значения живут только здесь. */
+@font-face{font-family:"Manrope";src:url("../fonts/Manrope-ExtraLight.ttf") format("truetype");font-weight:200;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../fonts/Manrope-Light.ttf") format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../fonts/Manrope-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../fonts/Manrope-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../fonts/Manrope-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../fonts/Manrope-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Geologica";src:url("../fonts/Geologica-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap} /* основной (продюсер, SLOVA ч.25); вариативный */
+@font-face{font-family:"Press Start 2P";src:url("../fonts/PressStart2P-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+
+:root{
+  /* цвет */
+  --bg:#000;
+  --ink-1:#f2f2ef;
+  --ink-2:rgba(242,242,239,.64);
+  --ink-3:rgba(242,242,239,.40);
+  --ink-4:rgba(242,242,239,.22);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.16);
+  --line-3:rgba(255,255,255,.28);
+  --glass:rgba(200,215,230,.05);
+  --glass-2:rgba(200,215,230,.09);
+  --glass-edge:rgba(220,232,245,.18);
+  --glass-hi:rgba(235,242,250,.42);
+  --haze:rgba(200,215,230,.075);
+  --haze-warm:rgba(255,201,120,.06);
+  --glow-warm:rgba(255,201,120,.16); /* свет кульминации — только у кнопки заявки (DESIGN_SYSTEM) */
+  --code:#e9eef2;
+  --amber:#ffc978;
+  --amber-glow:rgba(255,201,120,.55);
+  --on-light:#0a0a0a;
+  --shade:rgba(0,0,0,.6);
+
+  /* шрифты */
+  --font:"Geologica","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; /* Manrope — запасной */
+  --font-pixel:"Press Start 2P",monospace;
+  --font-hud:"Geologica","Manrope",system-ui,sans-serif; /* тем же семейством (система 68432d0) */
+  --fs-display:clamp(40px,5.8vw,84px);
+  --fs-hero:clamp(28px,3.6vw,52px); /* круг 4: ×0,85 (было 60 → 30) */
+  --fs-h2:clamp(30px,3.6vw,52px);
+  --fs-h3:clamp(20px,1.7vw,24px);
+  --fs-lead:clamp(18px,1.4vw,20px); /* списки-итоги, вводные строки; 400, 1.4 (DESIGN_SYSTEM) */
+  --fs-body:clamp(16px,1.18vw,17px);
+  --fs-small:14px;
+  --fs-hud:11px;
+  --fs-pixel:clamp(11px,.9vw,13px);
+  --fs-pixel-lg:clamp(14px,1.25vw,18px);
+  --lh-tight:1.04;
+  --lh-head:1.12;
+  --lh-body:1.55;
+  --tr-display:-.035em;
+  --tr-head:-.03em;
+  --tr-hud:.12em;
+  --measure:60ch;
+
+  /* сетка и отступы */
+  --wrap:1320px;
+  --gutter:24px;
+  --margin:clamp(20px,5vw,72px);
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:72px;--s-9:112px;--s-10:160px;
+
+  /* формы */
+  --r:10px;
+  --r-s:6px;
+  --r-pill:999px;
+  --cut:14px;
+  --shape:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);
+  --blur:7px;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -20px rgba(0,0,0,.9),0 2px 8px rgba(0,0,0,.5);
+  --hud-corner:10px;
+  --hair:1px;
+
+  /* движение */
+  --t-none:0s;
+  --t-0:80ms;
+  --t-1:160ms;
+  --t-2:420ms;
+  --t-3:900ms;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+
+  /* код */
+  --cell-w:9px;
+  --cell-h:16px;
+  --fs-code:12px;
+  --cell-w-fine:6px;
+  --cell-h-fine:10px;
+  --fs-code-fine:9px;
+}
+@media (max-width:760px){
+  :root{--cell-w:8px;--cell-h:14px;--fs-code:11px;--gutter:16px}
+}

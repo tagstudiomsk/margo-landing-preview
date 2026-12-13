@@ -1,0 +1,79 @@
+/* Блок «первый экран» (js/blocks/hero.js). Только токены (tokens.css); ручки --mg-* — из config.js (hero.vars). */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:var(--bg);isolation:isolate}
+/* низ уходит в чёрный мягко: сначала тень, потом фон; край совпадает с фоном следующего блока */
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:8%;background:linear-gradient(transparent 0%,var(--shade) 55%,var(--bg) 100%);z-index:6;pointer-events:none}
+
+.hero-text{position:relative;z-index:7;padding-top:var(--hero-top,120px);text-align:center;pointer-events:none}
+.hero-title{max-width:20ch;margin:0 auto;text-wrap:balance;font-size:min(var(--fs-hero),10vw);line-height:1.08} /* узкие экраны: заголовок не вылезает за поля */
+/* «ИИ-инструменты» неразрывно только там, где строка помещается; уже — перенос после дефиса */
+.hero-title .nb{white-space:nowrap} /* при размере min(--fs-hero,10vw) помещается всегда */
+.hero-rot{margin:var(--s-5) 0 0;min-height:1.8em;color:var(--ink-1);font-size:var(--rot-fs,var(--fs-pixel-lg));white-space:nowrap} /* круг 5: одной строкой, каретка не переносится; длинной фразе на узком — короткий вариант (hero.js) */
+.hero-caret{display:inline-block;width:.6em;height:1em;margin-left:var(--s-2);vertical-align:-.1em;background:var(--ink-2);animation:hero-caret var(--t-3) steps(1) infinite}
+@keyframes hero-caret{50%{opacity:0}}
+
+/* контровой свет за MARGO (круг 2): кольцом вокруг головы, а не пятном за ней — без «тумана» на лице */
+.hero-haze{position:absolute;left:50%;top:var(--eye-y,500px);width:calc(var(--mg-s,560px) * 2.1);aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,transparent 0%,transparent 18%,var(--haze-warm) 26%,var(--haze) 38%,transparent 100%);z-index:1;pointer-events:none} /* за головой пусто: стекло шлема остаётся чёрным, свет — по краю */
+
+/* MARGO (круг 2): без тумана и масок на лице и груди; в чёрный уходят только последние 8 % кадра */
+.margo-stage{position:absolute;left:50%;top:var(--mg-y,300px);width:var(--mg-s,560px);aspect-ratio:1;transform:translateX(-50%);z-index:2;mix-blend-mode:screen;pointer-events:none}
+.margo-stage .margo-frames{z-index:0;filter:brightness(var(--mg-bright,.8));transition:filter var(--t-2) var(--ease)}
+/* края кадра уходят в фон без линии: низ — последние 8 %, бока — по 6 % (фон кадра не идеально чёрный, иначе виден квадрат) */
+.margo-stage .margo-frames{
+  -webkit-mask-image:linear-gradient(#000 92%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(#000 92%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  mask-composite:intersect}
+/* до первого такта MARGO в темноте: после загрузки «глаза загораются» (hero.js снимает .is-dark) */
+.hero.is-dark .margo-stage .margo-frames{filter:brightness(var(--mg-dark,.3))}
+.margo-shade{display:none} /* круг 3: квадрат затемнения давал «швы» слева и справа от MARGO; низ гасит маска кадров */
+/* силуэт MARGO из кода: только если кадр m_c не пришёл к раскрытию */
+.margo-ghost{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity var(--t-2) var(--ease)}
+.margo-ghost.is-on{opacity:1}
+
+/* луч (круг 3): два мягких свечения, по одному из каждого глаза, по таблице кадров (config: hero.beam.byFrame) */
+.margo-beam{position:absolute;left:0;top:0;width:var(--beam-w,600px);height:var(--beam-h,600px);transform-origin:50% 100%;z-index:3;mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity;opacity:0}
+.margo-beam-cone{position:absolute;inset:0;filter:blur(var(--s-3));
+  /* мягкое свечение без формы конуса: эллипс от глаза (низ по центру), гаснет и по длине, и по ширине */
+  background:radial-gradient(50% 100% at 50% 100%,var(--ink-2) 0%,var(--ink-3) 22%,var(--line-2) 55%,transparent 100%)}
+/* маленький мягкий блик у глаз (тёплый по композиции) */
+.margo-beam-warm{position:absolute;left:0;top:0;width:var(--warm-s,120px);aspect-ratio:1.6;z-index:3;mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity;opacity:0;
+  background:radial-gradient(closest-side,var(--amber-glow) 0%,var(--haze-warm) 45%,transparent 100%)}
+.margo-beam-code{position:absolute;left:var(--code-x,0);top:var(--code-y,0);width:var(--code-s,400px);height:var(--code-s,400px);z-index:4;pointer-events:none}
+
+/* HUD: номер блока по контейнеру сетки; живая метка луча с выноской к голове */
+.hero-hud{position:absolute;z-index:8;margin:0;color:var(--ink-2)} /* контраст мелкого HUD ≥ 4,5 */
+.hero-idx{left:calc(var(--rail-x) + var(--s-3));bottom:var(--s-7)} /* низ-лево, на рельсе — тем же видом, что метки блоков */
+.hero-idx::before{content:"";position:absolute;left:calc(-1 * var(--s-3) - var(--s-1) / 2 + var(--hair) / 2);top:50%;width:var(--s-1);height:var(--s-1);background:var(--ink-2);transform:translateY(-50%)}
+.hero-tag{left:0;top:0;padding:var(--s-2) var(--s-3);white-space:nowrap;opacity:0;transition:opacity var(--t-2) var(--ease)}
+.hero-tag.is-on{opacity:1}
+/* рельса: от «00 · MARGO TEAM» вниз через край первого экрана; дорисовывается сверху вниз при первом такте (hero.js ставит .is-on) */
+.hero-rail{position:absolute;z-index:8;left:var(--rail-x);bottom:0;width:var(--hair);height:calc(var(--s-7) - var(--s-3));background:var(--line-2);
+  transform:scaleY(0);transform-origin:50% 0;transition:transform var(--t-3) var(--ease)} /* пропорции-ок: линия дорисовывается */
+.hero-rail.is-on{transform:none}
+.hero-lead{position:absolute;right:100%;top:50%;width:var(--lead-w,48px);height:var(--hair);background:var(--line-2)}
+.hero-lead::before{content:"";position:absolute;left:0;top:calc(-1 * var(--s-1) / 2);width:var(--s-1);height:var(--s-1);background:var(--ink-3)}
+
+@media (max-width:900px){
+  /* шапки на первом экране нет: номер блока встаёт на уровень иконки меню */
+  .hero-idx{bottom:auto;top:calc((var(--top-h) - var(--fs-hud) * 1.55) / 2)}
+  .hero-tag{display:none}
+  /* строка уточнений: от рельсы до начала фразы не меньше --s-4 (круг 6, м4), справа так же — фраза по центру;
+     не влезает — короткий вариант (hero.js меряет ширину строки) */
+  .hero-rot{margin-inline:calc(var(--rail-x) + var(--s-4) - var(--margin))}
+  /* рельса по левому полю: от метки «00 · MARGO TEAM» у шапки вниз через весь первый экран */
+  .hero-rail{top:calc(var(--top-h) + var(--s-1));height:auto}
+  .hero::after{height:12%}
+}
+
+/* телефон лёжа: первый экран по высоте окна, чтобы MARGO был виден хотя бы головой */
+@media (max-height:500px) and (orientation:landscape){
+  .hero{min-height:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-caret{animation:none}
+}
+
+/* низкие экраны компьютера (1280x720): номер блока не упирается в заголовок */

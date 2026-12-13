@@ -1,0 +1,86 @@
+/* Блок «request» (js/blocks/request.js). Только токены (tokens.css). */
+.b-request{position:relative;padding:var(--s-9) 0;background:var(--bg);isolation:isolate;overflow:clip} /* свет не выходит за секцию: на стыке с подвалом шва нет */
+/* живой код на всю секцию; сверху и снизу уходит в чёрный — шов с соседями без линии */
+.rq-code{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(transparent 0%,#000 18%,#000 82%,transparent 100%)}
+.rq-wrap{position:relative;z-index:3}
+/* свет: холодная дымка .lit за панелью (components.css) + кульминация — единственный тёплый свет вне MARGO, сзади панели у кнопки.
+   Слой — ровно во всю секцию (--rq-l/t/w/h и центр кнопки --rq-gx/gy ставит request.js), сверху и снизу тает в чёрный за --s-9: шва нет.
+   Слои: искра --amber-glow вплотную за кнопкой (выглядывает каймой) + ядро и широкое тепло — токен --glow-warm (свет кульминации, только здесь) */
+.rq-wrap::after{content:"";position:absolute;left:var(--rq-l,0);top:var(--rq-t,0);width:var(--rq-w,0);height:var(--rq-h,0);z-index:-1;pointer-events:none;
+  --rq-at:calc(var(--rq-gx,50%) - var(--rq-l,0px)) calc(var(--rq-gy,50%) - var(--rq-t,0px));
+  background:
+    radial-gradient(ellipse 170px 58px at var(--rq-at),var(--amber-glow) 0%,var(--glow-warm) 70%,transparent 100%),
+    radial-gradient(ellipse 300px 110px at var(--rq-at),var(--glow-warm) 0%,var(--glow-warm) 30%,transparent 100%),
+    radial-gradient(ellipse 680px 320px at var(--rq-at),var(--glow-warm) 0%,transparent 100%);
+  -webkit-mask-image:linear-gradient(transparent 0,#000 var(--s-9),#000 calc(100% - var(--s-9)),transparent 100%);mask-image:linear-gradient(transparent 0,#000 var(--s-9),#000 calc(100% - var(--s-9)),transparent 100%)}
+
+/* контровой край: только отрезок нижней кромки панели под кнопкой (на телефоне — кромка левой части над ответами), тёплый */
+.rq-left{position:relative}
+.rq-wrap .rq-rim{position:absolute;left:var(--rq-rx,50%);bottom:calc(-1 * var(--hair));width:min(360px,90%);height:var(--hair);transform:translateX(-50%);z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--amber-glow) 50%,transparent)}
+
+/* цельная стеклянная панель: форма слева, ответы справа. Обычное .glass, как в process и кейсе: код под ней гасит сам движок (request.js, panelQuiet) */
+.rq-panel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);max-width:1080px;margin:0 auto}
+.rq-panel::before{z-index:1}
+.rq-corners{inset:calc(-1 * var(--s-3))}
+.rq-left{padding:var(--s-7);display:flex;flex-direction:column}
+.rq-title{margin:0 0 var(--s-5)}
+
+/* форма */
+.rq-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4) var(--s-4)}
+.rq-form>:not(.rq-field:nth-child(-n+2)){grid-column:1/-1}
+.rq-field{align-content:start}
+.rq-label{font-size:var(--fs-small);font-weight:500;color:var(--ink-2)}
+.rq-form[hidden]{display:none}
+.rq-field input,.rq-field textarea{width:100%;background:var(--glass);-webkit-tap-highlight-color:transparent} /* поля — стекло, не чёрные дыры */
+.rq-field textarea{resize:vertical;min-height:calc(var(--s-8) + var(--s-3))}
+.rq-err[hidden]{display:none}
+.rq-err{margin:0;font-size:var(--fs-small);color:var(--ink-1);display:flex;gap:var(--s-2);align-items:baseline}
+.rq-err::before{content:"";flex:none;width:var(--s-2);height:var(--s-2);border:var(--hair) solid var(--ink-1);transform:rotate(45deg) translateY(-1px)}
+.rq-field.is-err input{border-color:var(--ink-1)}
+.rq-field.is-err .rq-label{color:var(--ink-1)}
+
+.rq-actions{display:grid;gap:var(--s-3);justify-items:start;margin-top:var(--s-2)}
+.rq-consent{margin:0;max-width:44ch;font-size:var(--fs-hud);line-height:var(--lh-body);color:var(--ink-3)}
+.rq-btn{-webkit-tap-highlight-color:transparent}
+.rq-btn[aria-disabled="true"]{opacity:.6;cursor:progress}
+.btn-request.rq-btn .pilot{width:10px;height:10px} /* кульминация: огонёк крупнее, чем в шапке */
+
+/* «отправлено»: форма сменяется итогом */
+.rq-done[hidden]{display:none}
+.rq-done{flex:1;display:flex;gap:var(--s-4);align-items:baseline;padding:var(--s-6) 0;border-top:var(--hair) solid var(--line-2);outline:none}
+.rq-done-mark{flex:none;width:var(--s-3);height:var(--s-3);background:var(--ink-1)}
+.rq-done-msg{max-width:24ch}
+
+/* строка состояния: отправка — точка дышит; сбой — пустой квадрат (отправлено — форма сменяется итогом .rq-done) */
+.rq-status{margin:0;display:flex;gap:var(--s-3);align-items:baseline;min-height:1.55em;color:var(--ink-1);font-size:var(--fs-small)}
+.rq-dot{flex:none;width:var(--s-2);height:var(--s-2);opacity:0}
+.rq-form[data-state="sending"] .rq-dot{opacity:1;background:var(--ink-2);border-radius:50%;animation:rq-breath var(--t-3) var(--ease-io) infinite alternate}
+.rq-form[data-state="sending"] .rq-status{color:var(--ink-2)}
+.rq-form[data-state="failed"] .rq-dot{opacity:1;border:var(--hair) solid var(--ink-1)}
+@keyframes rq-breath{from{opacity:1}to{opacity:.25}}
+
+/* ответы */
+.rq-faq{margin:0;padding:var(--s-7);border-left:var(--hair) solid var(--line-2);display:grid;gap:var(--s-6);align-content:center}
+.rq-qa dt{display:flex;gap:var(--s-3);align-items:baseline;color:var(--ink-1);font-weight:600;font-size:var(--fs-body);margin:0 0 var(--s-2)}
+.rq-qa dd{margin:0;padding-left:calc(var(--s-3) + 2ch);color:var(--ink-2);font-size:var(--fs-small);line-height:var(--lh-body)}
+
+@media (max-width:900px){
+  .b-request{padding:var(--s-9) 0}
+  .rq-panel{grid-template-columns:minmax(0,1fr);margin:0 var(--s-4)} /* поля по бокам: панель не во всю ширину */
+  .rq-form{grid-template-columns:minmax(0,1fr)}
+  .rq-corners{display:none}
+  .rq-left{padding:var(--s-7) var(--s-5) var(--s-6)}
+  .rq-faq{padding:var(--s-6) var(--s-5);border-left:0;border-top:var(--hair) solid var(--line-2)}
+  .rq-btn{width:100%;justify-content:center}
+  .rq-actions{justify-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+  .rq-form[data-state="sending"] .rq-dot{animation:none}
+}
+
+/* круг 4, п.13: самолётик и печать ответов (request.js, typeIn). Текст в DOM всегда — пока печатается, он только прозрачный, знаки рисует холст */
+.rq-faq.is-typing,.rq-faq.is-typing *{color:transparent}
+.rq-fly{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none;display:none}
+.rq-fly.is-on{display:block}

@@ -1,0 +1,106 @@
+/* Общие детали 0.2. Только токены из tokens.css. */
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark}
+html,body{overflow-x:clip} /* ничто не сдвигает страницу вбок */
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+::selection{background:var(--ink-1);color:var(--on-light)}
+:focus-visible{outline:var(--hair) solid var(--ink-1);outline-offset:3px}
+
+/* сетка */
+.wrap{max-width:calc(var(--wrap) + 2 * var(--margin));margin:0 auto;padding:0 var(--margin)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.grid-lines{position:absolute;inset:0;pointer-events:none;max-width:calc(var(--wrap) + 2 * var(--margin));margin:0 auto;padding:0 var(--margin)}
+.grid-lines>div{height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.grid-lines span{border-left:var(--hair) solid var(--line);border-right:var(--hair) solid var(--line)}
+
+/* типографика */
+.t-display{font-size:var(--fs-display);line-height:var(--lh-tight);letter-spacing:var(--tr-display);font-weight:500;color:var(--ink-1);margin:0}
+.t-h2{font-size:var(--fs-h2);line-height:var(--lh-head);letter-spacing:var(--tr-head);font-weight:500;color:var(--ink-1);margin:0}
+.t-h3{font-size:var(--fs-h3);line-height:var(--lh-head);font-weight:600;color:var(--ink-1);margin:0}
+.t-body{font-size:var(--fs-body);max-width:var(--measure);margin:0}
+.t-small{font-size:var(--fs-small);font-weight:500}
+.t-pixel{font-family:var(--font-pixel);font-size:var(--fs-pixel);line-height:1.8;color:var(--ink-1)}
+.hud{font-family:var(--font-hud);font-size:var(--fs-hud);font-weight:600;letter-spacing:var(--tr-hud);text-transform:uppercase;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dim{color:var(--ink-3)}
+
+/* стекло */
+.glass{position:relative;background:var(--glass);border:var(--hair) solid var(--glass-edge);border-radius:var(--r);
+  -webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));box-shadow:var(--shadow)}
+/* рамка: на голом чёрном стекло не нужно — только линия и тень */
+.frame{position:relative;border:var(--hair) solid var(--line-2);border-radius:var(--r);background:transparent}
+.glass::before{content:"";position:absolute;left:var(--s-4);right:var(--s-4);top:-1px;height:var(--hair);background:linear-gradient(90deg,transparent,var(--glass-hi),transparent);pointer-events:none}
+.cut{clip-path:var(--shape);border-radius:var(--r) 0 var(--r) var(--r)}
+.cut.glass::after,.cut.frame::after{content:"";position:absolute;left:calc(100% + var(--hair) - var(--cut));top:calc(-1 * var(--hair));width:calc(var(--cut) * 1.4143);height:var(--hair);
+  background:var(--edge,var(--glass-edge));transform-origin:0 0;transform:rotate(45deg) translateY(.6px);pointer-events:none}
+.cut.frame{--edge:var(--line-2)}
+
+/* свет: холодная дымка за группой предметов (контровой свет сцены) */
+.lit{position:relative;isolation:isolate}
+.lit::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,120%);aspect-ratio:1.6;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,var(--haze) 0%,transparent 100%);z-index:-1;pointer-events:none}
+
+/* уголки HUD */
+.corners{position:absolute;inset:0;pointer-events:none}
+.corners::before,.corners::after{content:"";position:absolute;width:var(--hud-corner);height:var(--hud-corner);border:var(--hair) solid var(--line-3)}
+.corners::before{left:0;top:0;border-right:0;border-bottom:0}
+.corners::after{right:0;bottom:0;border-left:0;border-top:0}
+
+/* кнопки */
+.btn,.link,a{-webkit-tap-highlight-color:transparent} /* касание без серой вспышки (ч.14) */
+.btn{display:inline-flex;align-items:center;gap:var(--s-3);height:52px;padding:0 var(--s-6);font:600 var(--fs-small)/1 var(--font);letter-spacing:.01em;text-decoration:none;border:0;cursor:pointer;
+  clip-path:var(--shape);border-radius:var(--r-s) 0 var(--r-s) var(--r-s);transition:transform var(--t-1) var(--ease),background-color var(--t-1) var(--ease),opacity var(--t-1) var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-request{background:var(--ink-1);color:var(--on-light)}
+.btn-request:hover{background:var(--ink-1)}
+.btn-request .pilot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber-glow);animation:pilot 3.2s var(--ease-io) infinite}
+@keyframes pilot{0%,100%{opacity:1}50%{opacity:.45}}
+.btn-ghost{position:relative;background:transparent;color:var(--ink-1);box-shadow:inset 0 0 0 var(--hair) var(--line-3)}
+.btn-ghost::after{content:"";position:absolute;left:calc(100% - var(--cut));top:0;width:calc(var(--cut) * 1.4143);height:var(--hair);background:var(--line-3);transform-origin:0 0;transform:rotate(45deg) translateY(.6px);pointer-events:none}
+.btn-ghost:hover{background:var(--glass-2)}
+.link{color:var(--ink-1);text-decoration:none;font-weight:600;font-size:var(--fs-small);background:linear-gradient(var(--ink-1),var(--ink-1)) 0 100%/0 var(--hair) no-repeat;padding-bottom:var(--s-1);transition:background-size var(--t-2) var(--ease)}
+.link:hover{background-size:100% var(--hair)}
+.btn [data-label]{display:inline-block;min-width:1ch;white-space:nowrap;text-align:left}
+
+/* поля */
+.field{display:grid;gap:var(--s-2)}
+.field input,.field textarea{font:400 var(--fs-body)/1.4 var(--font);color:var(--ink-1);background:var(--glass);border:var(--hair) solid var(--line-2);border-radius:var(--r-s);padding:var(--s-4);transition:border-color var(--t-1) var(--ease)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink-2)}
+.field input::placeholder{color:var(--ink-4)}
+
+/* переход появления */
+[data-mat]{opacity:0}
+[data-mat].is-in{opacity:1}
+[data-mat].is-mat{animation:mat-in var(--t-3) var(--ease) both}
+@keyframes mat-in{
+  0%{opacity:0;clip-path:inset(46% 0 46% 0);transform:translateX(-8px);filter:drop-shadow(3px 0 0 var(--line-3)) drop-shadow(-2px 0 0 var(--line-2))}
+  10%{opacity:.3;clip-path:inset(12% 0 70% 0);transform:translateX(6px)}
+  18%{opacity:.36;clip-path:inset(58% 0 14% 0);transform:translateX(-4px)}
+  26%{opacity:.42;clip-path:inset(28% 0 40% 0);transform:translateX(2px);filter:drop-shadow(2px 0 0 var(--line-2))}
+  36%{opacity:.48;clip-path:inset(0 0 0 0);transform:none;filter:none}
+  70%{opacity:.8}
+  100%{opacity:1;clip-path:var(--shape-final,inset(0 0 0 0))}
+}
+.cut[data-mat]{--shape-final:var(--shape)}
+.mat-overlay{position:absolute;pointer-events:none;z-index:50;clip-path:var(--shape)}
+/* переход по меню через код (js/jump.js): ниже шапки (.top 90), выше страницы и символов появления */
+.jump-fx{position:fixed;inset:0;z-index:80;pointer-events:none}
+.jump-fx>.jump-veil{position:absolute;inset:0;background:var(--bg);opacity:0}
+.jump-fx>canvas{position:absolute;inset:0;width:100%;height:100%}
+[data-jump-focus]:focus{outline:none} /* фокус на блоке после перехода — для клавиатуры, рамка вокруг всего блока не нужна */
+.mat-overlay.mat-inside{inset:0;width:100%;height:100%;z-index:3} /* Mat.play(el, done, { inside: true }) */
+
+/* MARGO */
+.margo-frames{position:absolute;inset:0}
+/* круг 2 (js/margo.js): корпус — мастер ниже шеи, головы — кадры выше шеи; доли и порядок слоёв ставит движок */
+.margo-frames{mix-blend-mode:screen;--neck-a:60%;--neck-b:64%;
+  -webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%)}
+.margo-frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none}
+.margo-frames .mg-head{opacity:0;-webkit-mask-image:linear-gradient(#000 var(--neck-a),transparent var(--neck-b));mask-image:linear-gradient(#000 var(--neck-a),transparent var(--neck-b))}
+.margo-frames .mg-body{z-index:0;-webkit-mask-image:linear-gradient(transparent var(--neck-a),#000 var(--neck-a));mask-image:linear-gradient(transparent var(--neck-a),#000 var(--neck-a))}
+
+@media (prefers-reduced-motion:reduce){
+  [data-mat]{opacity:1}
+  .btn-request .pilot{animation:none}
+  *{transition-duration:var(--t-none) !important}
+}

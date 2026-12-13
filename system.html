@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>MARGO Team · система 0.2</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/system.css">
+</head>
+<body>
+<header class="sys-top">
+  <div class="wrap sys-top-in">
+    <a class="sys-brand" href="#top" aria-label="MARGO Team"><img src="assets/brand/logo_full_white.png" alt="MARGO" width="128" height="44"><span class="sys-brand-bar" aria-hidden="true"></span><span class="sys-brand-team">Team</span></a>
+    <nav class="sys-nav" aria-label="Разделы образца">
+      <a href="#light">Свет</a><a href="#type">Шрифт</a><a href="#glass">Стекло</a><a href="#code">Код</a><a href="#motion">Движение</a>
+    </nav>
+    <span class="hud sys-ver">система · 0.2</span>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 00 манифест -->
+  <section class="sys-sec sys-intro">
+    <div class="grid-lines" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <div class="wrap grid">
+      <p class="hud sys-idx">00 · манифест</p>
+      <h1 class="t-h2 sys-manifest">Тёмная чистая поверхность, под которой работает код. Свет идёт сзади. Живое светится изнутри, остальное графит, стекло и тонкие линии.</h1>
+      <p class="t-body sys-note">Страница-образец для согласования: из этих деталей собираются все блоки сайта. Здесь нет текстов сайта, только язык, на котором он будет говорить.</p>
+    </div>
+  </section>
+
+  <!-- 01 свет и MARGO -->
+  <section class="sys-sec sys-light" id="light">
+    <div class="sys-hero" id="heroDemo">
+      <div class="sys-hero-text wrap">
+        <p class="hud">01 · свет и MARGO · <span class="only-mouse">поводите мышкой</span><span class="only-touch">коснитесь экрана</span></p>
+        <h2 class="t-display">Разрабатываем программы и ИИ‑инструменты для бизнеса</h2>
+        <p class="t-pixel sys-rotator" aria-live="polite"><span id="rot">под вашу задачу</span><span class="sys-caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="sys-haze" aria-hidden="true"></div>
+      <div class="sys-margo" id="margoStage"></div>
+      <div class="sys-hud-tag hud" aria-hidden="true"><span class="corners"></span>MRG · кадр <b id="frameName">m_c</b></div>
+    </div>
+  </section>
+
+  <!-- 02 шрифт и сетка -->
+  <section class="sys-sec lit" id="type">
+    <div class="grid-lines" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <div class="wrap grid sys-type">
+      <p class="hud sys-idx">02 · шрифт · Manrope (OFL) · сетка 12 колонок</p>
+      <div class="sys-scale">
+        <div><span class="hud">display · 84</span><p class="t-display">Код и права ваши</p></div>
+        <div><span class="hud">h2 · 52</span><p class="t-h2">Как мы работаем</p></div>
+        <div><span class="hud">h3 · 24</span><p class="t-h3">Сложная логика без сбоев</p></div>
+        <div><span class="hud">текст · 17</span><p class="t-body">Берём задачу целиком: от разбора процесса до запуска и поддержки. Пишем так, чтобы вашу систему мог принять любой сильный разработчик.</p></div>
+        <div><span class="hud">пиксель · 13</span><p class="t-pixel">готово к запуску_</p></div>
+        <div><span class="hud">hud · 11</span><p class="hud">MRG_02 · стек · 0.84 · 455.4044</p></div>
+      </div>
+      <div class="sys-colors">
+        <span class="hud">цвет</span>
+        <ul>
+          <li><i style="background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2)"></i>фон</li>
+          <li><i style="background:var(--ink-1)"></i>текст</li>
+          <li><i style="background:var(--ink-2)"></i>текст 2</li>
+          <li><i style="background:var(--ink-3)"></i>подписи</li>
+          <li><i style="background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--glass-edge)"></i>стекло</li>
+          <li><i style="background:var(--amber)"></i>только MARGO и заявка</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 стекло, формы, кнопки -->
+  <section class="sys-sec sys-glass" id="glass">
+    <div class="sys-glass-bg" aria-hidden="true"><canvas id="glassCode"></canvas></div>
+    <div class="wrap grid">
+      <p class="hud sys-idx">03 · стекло · срез угла · кнопки</p>
+      <article class="glass cut sys-card" data-mat>
+        <span class="hud">этап 02</span>
+        <h3 class="t-h3">Прототип за две недели</h3>
+        <p class="t-body">Показываем работающий черновик, а не презентацию. Правки до того, как они стали дорогими.</p>
+      </article>
+      <article class="glass cut sys-card" data-mat data-mat-delay="120">
+        <span class="hud">гарантия</span>
+        <h3 class="t-h3">Не бросаем после запуска</h3>
+        <p class="t-body">Поддержка и развитие по договору. Код и права на него ваши.</p>
+      </article>
+      <form class="glass cut sys-form" data-mat data-mat-delay="240" onsubmit="return false">
+        <label class="field"><span class="hud">как к вам обращаться</span><input placeholder="Имя"></label>
+        <div class="sys-btns">
+          <button class="btn btn-request" type="button" id="reqBtn"><span class="pilot" aria-hidden="true"></span><span data-label>Обсудить задачу</span></button>
+          <button class="btn btn-ghost" type="button" id="gridBtn">Показать сетку</button>
+        </div>
+        <a class="link" href="#glass">Как мы работаем</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- 04 код -->
+  <section class="sys-sec" id="code">
+    <div class="wrap grid">
+      <p class="hud sys-idx">04 · код · один движок · символы по сетке</p>
+      <figure class="sys-codebox sys-code-portrait"><canvas id="codeMargo"></canvas><span class="corners"></span><figcaption class="hud">плотность · MARGO из символов · ведите курсором</figcaption></figure>
+      <figure class="sys-codebox sys-code-flow"><canvas id="codeFlow"></canvas><span class="corners"></span><figcaption class="hud">фон · поток</figcaption></figure>
+    </div>
+    <div class="sys-tape"><canvas id="codeTape"></canvas></div>
+    <div class="wrap"><p class="hud sys-tape-cap">лента · логотипы пустотой в коде · заглушки</p></div>
+  </section>
+
+  <!-- 05 движение -->
+  <section class="sys-sec lit" id="motion">
+    <div class="grid-lines" aria-hidden="true"><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    <div class="wrap grid">
+      <p class="hud sys-idx">05 · движение · один переход: срез, символы, предмет</p>
+      <div class="sys-motion">
+        <div class="frame cut sys-mbox" data-mat><span class="hud">01</span><p class="t-h3">Разбор</p></div>
+        <div class="frame cut sys-mbox" data-mat data-mat-delay="140"><span class="hud">02</span><p class="t-h3">Прототип</p></div>
+        <div class="frame cut sys-mbox" data-mat data-mat-delay="280"><span class="hud">03</span><p class="t-h3">Запуск</p></div>
+      </div>
+      <button class="btn btn-ghost sys-replay" type="button" id="replay">Повторить</button>
+      <table class="sys-speeds hud">
+        <tr><td>0.16 с</td><td>наведение</td></tr>
+        <tr><td>0.42 с</td><td>сцены, раскрытия</td></tr>
+        <tr><td>0.90 с</td><td>появление предмета</td></tr>
+        <tr><td>0.90 с</td><td>сцены</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="js/tokens.js"></script>
+<script src="js/base.js"></script>
+<script src="js/glyph.js"></script>
+<script src="js/maps/margo.js"></script>
+<script src="js/maps/logoM.js"></script>
+<script src="js/margo_frames.js"></script>
+<script src="js/margo.js"></script>
+<script src="js/materialize.js"></script>
+<script src="js/system.js"></script>
+</body>
+</html>

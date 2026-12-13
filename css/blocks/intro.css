@@ -1,0 +1,51 @@
+/* Блок «intro» (js/blocks/intro.js). Только токены (tokens.css). */
+/* две половины по сетке 5 + 7: слева текст, задачи, обещания; справа — окно в слой кода; заявка по центру под половинами */
+.b-intro{position:relative;padding:var(--s-9) 0 var(--s-9);background:var(--bg)}
+.b-intro .grid-lines{opacity:.8}
+.intro-in{position:relative;z-index:1;row-gap:var(--s-6);grid-template-rows:auto auto 1fr auto;align-items:start}
+.intro-head{grid-column:1 / 6;grid-row:1}
+.intro-title{text-wrap:balance}
+.intro-text{margin-top:var(--s-5);max-width:44ch}
+.intro-tasks{grid-column:1 / 6;grid-row:2;list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.intro-promises{grid-column:1 / 6;grid-row:3;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);color:var(--ink-3)}
+.intro-promises li{position:relative;padding-left:var(--s-4)}
+.intro-promises li::before{content:"";position:absolute;left:0;top:50%;width:var(--s-1);height:var(--s-1);background:var(--ink-3);transform:translateY(-50%)}
+/* левая половина отходит от рельсы (рельса стоит у края сетки) */
+.intro-head,.intro-tasks,.intro-promises{padding-left:var(--s-6)}
+
+/* задача: стекло со срезом угла; выбранная — светлее рамка и текст */
+.intro-task{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:var(--s-4);width:100%;min-height:60px;padding:var(--s-3) var(--s-5);text-align:left;cursor:pointer;
+  font:500 var(--fs-body)/1.3 var(--font);color:var(--ink-2);
+  transition:color var(--t-1) var(--ease),border-color var(--t-1) var(--ease),background-color var(--t-1) var(--ease)}
+.intro-task:hover,.intro-task[aria-pressed="true"]{color:var(--ink-1);border-color:var(--line-3);background-color:var(--glass-2)}
+.intro-task-n{flex:none;width:2.4em;color:var(--ink-3)}
+.intro-task[aria-pressed="true"] .intro-task-n{color:var(--ink-1)}
+.intro-ico{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.intro-task-t{flex:1}
+.intro-task .nb,.intro-promises .nb,.intro-title .nb,.intro-text .nb{white-space:nowrap}
+
+/* пробоина: окно в слой кода, края уходят в чёрный (это делает код), уголки HUD по кадру */
+.intro-hole{grid-column:6 / 13;grid-row:1 / 4;align-self:stretch;position:relative;min-height:500px;margin-left:var(--gutter);background:var(--bg)}
+.intro-code{position:absolute;inset:0;width:100%;height:100%}
+.intro-hole .corners{inset:calc(-1 * var(--s-2))}
+.intro-hud{position:absolute;right:0;bottom:calc(-1 * var(--s-6));margin:0;display:flex;align-items:center;gap:var(--s-3);color:var(--ink-2)}
+.intro-bar{display:block;width:var(--s-8);height:var(--hair);background:var(--line-2)}
+.intro-bar i{display:block;height:100%;background:var(--ink-2);transform:scaleX(0);transform-origin:0 50%} /* пропорции-ок: полоска растёт по ширине */
+
+.intro-cta{grid-column:1 / -1;grid-row:4;justify-self:center;margin-top:var(--s-7)}
+
+@media (max-width:900px){
+  .b-intro{padding:var(--s-9) 0 var(--s-8)}
+  .intro-in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:var(--s-5)}
+  .intro-head,.intro-tasks,.intro-promises,.intro-hole,.intro-cta{grid-column:1;grid-row:auto}
+  .intro-head,.intro-tasks,.intro-promises{padding-left:0}
+  .intro-hole{min-height:0;aspect-ratio:1;margin:var(--s-2) 0 0}
+  .intro-hud{bottom:auto;top:calc(100% + var(--s-2))}
+  .intro-bar{display:none}
+  .b-intro .grid-lines{opacity:.5} /* 12 колонок на узком экране — частые полосы: тише */
+  .intro-tasks{margin-top:var(--s-6)}
+  .intro-task{min-height:52px;padding:var(--s-3) var(--s-4)}
+  .intro-promises{flex-direction:column}
+  .intro-cta{justify-self:stretch;margin-top:var(--s-5)}
+  .intro-cta .btn{width:100%;justify-content:center}
+}

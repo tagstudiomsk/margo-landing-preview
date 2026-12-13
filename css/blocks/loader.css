@@ -1,0 +1,54 @@
+/* Блок «загрузка» (js/blocks/loader.js). Только токены (tokens.css). */
+.ld{display:none}
+html.is-loading{overflow:hidden}
+html.is-loading .ld{display:block;position:fixed;inset:0;z-index:100;pointer-events:auto}
+.ld-half{position:absolute;left:0;right:0;height:50.5%;background:var(--bg);transition:transform var(--t-2) var(--ease-io)}
+.ld-half-top{top:0}
+.ld-half-bot{bottom:0}
+.ld-noise{position:absolute;inset:0;width:100%;height:100%}
+.ld-grid,.ld-corners{transition:opacity var(--t-1) var(--ease)}
+.ld-corners{inset:var(--s-5)}
+/* раскладка по сетке 12 колонок: счётчик крупно слева над полосой, лог справа, подписи под полосой */
+.ld-ui{position:absolute;inset:0;padding:0;pointer-events:none}
+.ld-row{position:absolute;left:var(--margin);right:var(--margin);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);
+  transition:transform var(--t-1) var(--ease-io),opacity var(--t-1) var(--ease-io)}
+.ld-above{bottom:calc(50% + var(--s-5));align-items:end;transform-origin:50% 100%}
+.ld-below{top:calc(50% + var(--s-4));transform-origin:50% 0}
+.ld-num{grid-column:1 / span 6;font-family:var(--font-pixel);font-size:var(--fs-display);line-height:1;color:var(--ink-1);font-variant-numeric:tabular-nums}
+.ld-log{grid-column:8 / span 5;margin:0;display:grid;gap:var(--s-1);color:var(--ink-3)}
+.ld-log span{display:block;min-height:1.55em;white-space:pre}
+.ld-log span:nth-last-child(2){color:var(--ink-2)}
+.ld-log .ld-run{color:var(--ink-2)}
+.ld-tag{grid-column:1 / span 4;line-height:1}
+.ld-tag-r{grid-column:9 / span 4;text-align:right}
+.ld-bar{position:absolute;left:var(--margin);right:var(--margin);top:50%;height:var(--hair);background:var(--line-2)}
+.ld-bar i{position:absolute;inset:0;background:var(--ink-1);transform:scaleX(0);transform-origin:0 50%} /* пропорции-ок: полоса прогресса */
+.ld-line{position:absolute;left:0;right:0;top:50%;height:var(--hair);background:var(--ink-1);opacity:0;transform:scaleX(0); /* пропорции-ок: линия среза */
+  transition:transform var(--t-1) var(--ease-io),opacity var(--t-2) var(--ease)}
+/* срез: полоса на месте становится линией и вытягивается на весь экран, подписи сжимаются в неё */
+.ld.is-cut .ld-line{opacity:1;transition:transform var(--t-1) var(--ease-io),opacity var(--t-none)}
+.ld.is-cut .ld-bar{opacity:0}
+.ld.is-cut .ld-above,.ld.is-cut .ld-below{transform:scaleY(0);opacity:0} /* пропорции-ок: подписи сжимаются в линию */
+.ld.is-cut .ld-grid,.ld.is-cut .ld-corners{opacity:0}
+/* линия раскрывается щелью в страницу, в щели оседают символы (холст ld-noise) */
+.ld.is-open .ld-half-top{transform:translateY(-100%)}
+.ld.is-open .ld-half-bot{transform:translateY(100%)}
+.ld.is-open .ld-line{opacity:0;transition:opacity var(--t-2) var(--ease)}
+.ld.is-open{pointer-events:none}
+
+@media (max-width:900px){
+  .ld-above{grid-template-rows:auto auto;row-gap:var(--s-5)}
+  .ld-num{grid-column:1 / -1;grid-row:2}
+  .ld-log{grid-column:1 / -1;grid-row:1}
+  .ld-tag{grid-column:1 / span 6}
+  .ld-tag-r{grid-column:7 / span 6}
+}
+
+/* пропуск (круг 5, п.6): клик / касание / клавиша — всё, что осталось, за --t-1: половины уходят, подписи гаснут, щель без символов */
+.ld.is-skip .ld-half{transition-duration:var(--t-1)}
+.ld.is-skip .ld-noise{display:none}
+.ld.is-skip .ld-line{opacity:0;transition:opacity var(--t-1) var(--ease)}
+.ld.is-skip .ld-above,.ld.is-skip .ld-below{transform:none;opacity:0} /* подписи просто гаснут, без сжатия */
+/* «меньше движения»: короткая неподвижная загрузка, уход — растворением за --t-1 (не движение; перекрывает общее «transition 0» из components.css) */
+.ld.is-fade{opacity:0;transition:opacity var(--t-1) var(--ease) !important}
+.ld.is-fade .ld-half{transform:none}

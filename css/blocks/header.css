@@ -1,0 +1,55 @@
+/* Блок «шапка» (js/blocks/header.js). Только токены (tokens.css). */
+/* круг 2: стеклянный «остров» сверху по центру, скруглён по бокам (как нижнее меню Telegram / iOS; слово продюсера ч.22).
+   На первом экране его нет: при первом движении вниз въезжает сверху (header.js ставит .is-shown). */
+.top{position:fixed;top:var(--s-4);left:50%;z-index:90; /* шапка над всем (символы появления .mat-overlay — 50), под загрузкой (100) */border-radius:var(--r-pill);
+  transform:translate(-50%,calc(-100% - var(--s-5)));transition:transform var(--t-2) var(--ease)}
+.top.is-shown,.top.is-menu,.top:has(:focus-visible){transform:translate(-50%,0)}
+/* стекло отдельным слоем: прозрачное, под ним лёгкое искажение (размытие и насыщенность), светлый край сверху, мягкая тень */
+.top::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--bg) 76%,transparent); /* плотнее: над белой кнопкой пункты --ink-2 дают контраст 4,95 (цель 4,5; круг 2, п.4) */
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.2);backdrop-filter:blur(var(--blur)) saturate(1.2);
+  border:var(--hair) solid var(--line);box-shadow:inset 0 var(--hair) 0 var(--glass-edge),0 var(--s-4) var(--s-7) var(--shade);
+  transition:opacity var(--t-2) var(--ease)}
+.top-in{position:relative;display:flex;align-items:center;gap:var(--s-6);height:calc(var(--s-7) + var(--s-1));padding:0 var(--s-3) 0 var(--s-5);white-space:nowrap}
+.brand{flex:none;display:flex;align-items:center;gap:var(--s-3);min-height:44px;text-decoration:none;color:var(--ink-1);transition:opacity var(--t-2) var(--ease)}
+.brand img{height:20px;width:auto}
+.brand-bar{width:var(--hair);height:16px;background:var(--line-3)}
+.brand-team{font-weight:500;font-size:var(--fs-small);letter-spacing:.02em;color:var(--ink-2)}
+.top-nav{display:flex;gap:var(--s-2);margin-left:auto}
+.top-nav a{display:flex;align-items:center;min-height:44px;padding:0 var(--s-3);color:var(--ink-2);-webkit-tap-highlight-color:transparent;text-decoration:none;font-size:var(--fs-small);font-weight:500;transition:color var(--t-1) var(--ease)}
+.top-nav a:hover,.top-nav a:focus-visible{color:var(--ink-1)}
+/* на компьютере пункты — строка внутри острова: своё стекло панели не нужно */
+/* ноутбуки и планшеты лёжа: пункты плотнее, логотип не сжимается (щ1 Инспектора) */
+@media (min-width:901px) and (max-width:1200px){
+  .top-in{gap:var(--s-4)}
+  .top-nav{gap:0}
+  .top-nav a{padding:0 var(--s-2)}
+}
+@media (min-width:901px){
+  .top-nav.glass{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;clip-path:none;border-radius:0}
+  .top-nav.glass::before,.top-nav.glass::after{display:none}
+}
+.menu-btn{display:none;-webkit-tap-highlight-color:transparent}
+
+/* телефон: остров по ширине полей, логотип и иконка меню. На первом экране видна только иконка (стекла и логотипа нет),
+   при прокрутке или открытом меню проявляется остров; меню раскрывается из него */
+@media (max-width:900px){
+  :root{--top-h:calc(var(--s-7) + var(--s-4))}
+  .top{left:var(--margin);right:var(--margin);top:var(--s-2);transform:none}
+  .top.is-shown,.top.is-menu,.top:has(:focus-visible){transform:none}
+  .top:not(.is-shown):not(.is-menu)::before{opacity:0}
+  .top:not(.is-shown):not(.is-menu) .brand{opacity:0;pointer-events:none}
+  .top-in{gap:var(--s-4);padding:0 var(--s-1) 0 var(--s-4)}
+  .menu-btn{display:grid;place-content:center;gap:var(--s-2);width:44px;height:44px;margin:0 0 0 auto;padding:0;background:transparent;border:0;cursor:pointer}
+  .menu-btn span{display:block;width:20px;height:var(--hair);background:var(--ink-1);transition:transform var(--t-2) var(--ease)}
+  .menu-btn[aria-expanded="true"] span:first-child{transform:translateY(calc(var(--s-1) + var(--hair) / 2)) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:last-child{transform:translateY(calc(-1 * var(--s-1) - var(--hair) / 2)) rotate(-45deg)}
+  .top-nav{position:absolute;right:0;top:calc(100% + var(--s-2));width:min(280px,calc(100vw - 2 * var(--margin)));margin:0;padding:var(--s-3);
+    display:grid;gap:0;opacity:0;transform:translateY(calc(-1 * var(--s-2)));pointer-events:none;
+    transition:opacity var(--t-2) var(--ease),transform var(--t-2) var(--ease)}
+  /* подложка плотнее: за пунктами не читается заголовок */
+  .top-nav.glass{background:linear-gradient(var(--glass-2),var(--glass-2)),linear-gradient(var(--shade),var(--shade)),var(--shade)}
+  .top-nav a{min-height:48px;padding:0 var(--s-3);font-size:var(--fs-body);color:var(--ink-2);border-bottom:var(--hair) solid var(--line)}
+  .top-nav a:last-child{border-bottom:0}
+  .top-nav.is-open{opacity:1;transform:none;pointer-events:auto}
+  .top-nav.is-hidden{display:none}
+}

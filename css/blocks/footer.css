@@ -1,0 +1,54 @@
+/* Блок «footer» (js/blocks/footer.js). Только токены (tokens.css). */
+/* последний экран целиком: подвал не ниже экрана, поэтому в конце прокрутки кнопка заявки уже над экраном, а не под шапкой */
+.b-footer{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:var(--s-9) 0 var(--s-5);background:var(--bg);isolation:isolate}
+.b-footer a{-webkit-tap-highlight-color:transparent}
+/* рельса кончается здесь: отрезок до знака «М» (--ft-end ставит footer.js) и точка */
+.b-footer .ft-rail{bottom:auto;height:var(--ft-end,60%)}
+.b-footer .ft-rail::after{content:"";position:absolute;left:50%;bottom:0;width:var(--s-2);height:var(--s-2);border-radius:50%;background:var(--ink-1);transform:translate(-50%,50%);box-shadow:0 0 0 var(--s-1) var(--bg),0 0 0 calc(var(--s-1) + var(--hair)) var(--line-2)}
+
+/* метка блока ниже шапки: в конце прокрутки подвал — весь экран, и метка у верха не должна уходить под остров */
+.b-footer .rail-mark{top:calc(var(--s-8) + var(--s-4))}
+
+.ft-wrap{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;width:100%}
+/* главная группа (круг 4): знак и текст одной группой по центру между рельсой и правым краем экрана — пустоты слева и справа поровну (SLOVA ч.28);
+   отступ слева = положение рельсы (--rail-x в px экрана: тут 100% — ширина блока, поэтому через 100vw); текст по центру высоты знака */
+.ft-main{flex:1;display:grid;grid-template-columns:auto minmax(0,max-content);justify-content:center;column-gap:var(--s-8);align-items:center;padding:var(--s-6) 0 var(--s-6) calc(max(var(--margin),(100vw - var(--wrap)) / 2) + var(--s-1))}
+/* круг 5 (п.12): не выше 2·s-10 + s-9 = 432 px — логотип внутри 330×405 CSS px, не больше половины PNG 692×846, на экране 2× край ровный */
+.ft-m{position:relative;touch-action:manipulation;height:clamp(calc(2 * var(--s-10)),60svh,calc(2 * var(--s-10) + var(--s-9)));aspect-ratio:.82;max-width:100%;padding:var(--s-3)} /* .82 — пропорция знака */
+.ft-m canvas{display:block;width:100%;height:100%}
+/* холодная дымка .lit — за знаком «М», а не в пустой середине: круг шире знака, край в чёрный.
+   Круг 3: дымка видимая — два слоя --haze: плотное ядро у знака и широкий ореол */
+.ft-m.lit::before{width:170%;aspect-ratio:1;
+  background:radial-gradient(closest-side,var(--haze) 0%,var(--haze) 30%,transparent 62%),radial-gradient(closest-side,var(--haze) 0%,transparent 100%)}
+
+.ft-side{align-self:center;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s-5);max-width:calc(3 * var(--s-10))}
+/* название компании — просто текст на месте прежнего логотипа (заглушка, команда впишет) */
+.ft-name{margin:0;font-size:var(--fs-h3);font-weight:600;line-height:1.25;color:var(--ink-1)}
+/* слоган тише: обычный текст, вес 400 (шкала 400/500/600) */
+.ft-slogan{margin:calc(-1 * var(--s-2)) 0 0;font-size:var(--fs-body);font-weight:400;line-height:var(--lh-body);color:var(--ink-2)}
+/* соцсети (круг 6 п.6, стиль из 3c2da13): значки в рамке, цель нажатия 48 px; фокус — общий :focus-visible (components.css) */
+.ft-social{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.ft-icon{display:grid;place-items:center;width:var(--s-7);height:var(--s-7);color:var(--ink-2);border:var(--hair) solid var(--line-2);border-radius:var(--r-s);
+  transition:transform var(--t-1) var(--ease)}
+.ft-icon:hover{color:var(--ink-1);border-color:var(--line-3);transform:translateY(-2px)}
+.ft-icon:focus-visible{color:var(--ink-1)}
+.ft-icon svg{display:block}
+.ft-scale{margin:var(--s-2) 0 0;display:flex;align-items:center;gap:var(--s-3)}
+.ft-ticks{display:flex;gap:var(--s-1)}
+.ft-ticks i{width:var(--s-3);height:var(--hair);background:var(--line-3)}
+.ft-ticks i:last-child{background:var(--ink-1)}
+
+/* низ: строка © и политика */
+.ft-bottom{margin-left:var(--s-6);padding-top:var(--s-4);border-top:var(--hair) solid var(--line)}
+.ft-legal{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s-6)}
+.ft-copy{margin:0;font-size:var(--fs-small);color:var(--ink-3)}
+/* «Политика»: цель нажатия ≥ 44 px отступами; черта под текстом, а не у края отступа */
+.ft-policy{display:inline-block;padding:var(--s-3) 0 calc(var(--s-3) + var(--s-1));background-position:0 calc(100% - var(--s-3))}
+
+@media (max-width:900px){
+  .b-footer{padding:var(--s-9) 0 var(--s-4)}
+  .ft-main{grid-template-columns:minmax(0,1fr);justify-content:stretch;row-gap:var(--s-6);align-content:center;padding:var(--s-4) 0} /* ниже — подвал в экран телефона, метка «07» не уходит под шапку */
+  .ft-m{height:auto;width:min(78%,calc(var(--s-10) * 2),calc((100svh - 3 * var(--s-10)) * .82));justify-self:center} /* знак по центру: пустоты по бокам поровну; круг 6: на низком экране знак уступает ряду соцсетей (подвал в экран) */
+  .ft-side{gap:var(--s-4);max-width:none;margin-left:var(--s-2)}
+  .ft-bottom{margin-left:var(--s-2)}
+}
